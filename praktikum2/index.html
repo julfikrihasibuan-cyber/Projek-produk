@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Produk Sepatu Sneakers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #77776f;
+      margin: 80px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .image-section {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-section img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+
+    .image-section img.active {
+      left: 0;
+      opacity: 1;
+    }
+
+    .color-buttons {
+      margin-top: 430px;
+      position: relative;
+    }
+
+    .color-buttons button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      cursor: pointer;
+      margin: 0 4px;
+    }
+
+    .color-buttons button.active {
+      border: 3px solid #007bff;
+    }
+
+    .info-section {
+      flex: 1;
+    }
+
+    .info-section h2 {
+      margin: 0;
+    }
+
+    .price {
+      color: #007bff;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .size-buttons button {
+      padding: 6px 12px;
+      border: 1px solid #aaa;
+      margin-right: 5px;
+      background: #f0f0f0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .buy-buttons button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .buy-buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .desc {
+      margin-top: 15px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <div class="image-section">
+      <img src="img/biru.jpeg" class="active" id="imgBlue" alt="Sneakers Biru">
+      <img src="img/emas.jpeg" id="imgGold" alt="Sneakers Emas">
+      <img src="img/kuning.jpeg" id="imgYellow" alt="Sneakers Hitam">
+      <img src="img/hitam.jpeg" id="imgBlack" alt="Sneakers Kuning">
+      <div class="color-buttons">
+        <button style="background-color: blue;" onclick="changeImage('imgBlue', this)" class="active"></button>
+        <button style="background-color: gold;" onclick="changeImage('imgGold', this)"></button>
+        <button style="background-color: yellow;" onclick="changeImage('imgYellow', this)"></button>
+        <button style="background-color: rgb(13, 13, 13);" onclick="changeImage('imgBlack', this)"></button>
+      </div>
+    </div>
+
+    
+    <div class="info-section">
+      <p><a href="#">Home</a> › <a href="#">Sports</a> › Sneakers</p>
+      <h2>Sneakers</h2>
+      <p class="price">Rp 350.000</p>
+      <p>⭐ 9,50 ulasan</p>
+
+      <h4>Ukuran:</h4>
+      <div class="size-buttons">
+        <button>40</button>
+        <button>41</button>
+        <button>42</button>
+        <button>43</button>
+      </div>
+
+      <div class="buy-buttons">
+        <button>Tambah ke Keranjang</button>
+        <button style="background-color: #eaf516ee;">Beli Sekarang</button>
+      </div>
+
+      <div class="desc">
+        <h4>Deskripsi Produk</h4>
+        <p>
+          Sneakers adalah jenis sepatu kasual yang dirancang untuk memberikan kenyamanan, fleksibilitas, dan gaya bagi penggunanya. Sepatu ini awalnya digunakan untuk kegiatan olahraga, namun kini telah berkembang menjadi bagian penting dari fashion modern dan gaya hidup urban. Sneakers menggabungkan fungsi dan estetika melalui desain yang dinamis, material yang ringan, serta teknologi sol yang mendukung pergerakan kaki secara optimal.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function changeImage(imageId, el) {
+      
+      document.querySelectorAll('.image-section img').forEach(img => img.classList.remove('active'));
+      
+      document.getElementById(imageId).classList.add('active');
+
+
+      document.querySelectorAll('.color-buttons button').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
